@@ -202,7 +202,15 @@ class Particle {
 class Ball {
   constructor() {
     this.mesh = new THREE.Mesh(GEOM.ball, MAT.ball);
-    this.mesh.position.set(0, CFG.ballR, 0);
+    // Spread spawns across the field instead of stacking every ball at the
+    // origin, where handleBallCollisions can't separate them (it skips the
+    // exact-overlap dist === 0 case) so same-heading balls stay merged.
+    const spread = CFG.size / 2 - CFG.ballR * 2;
+    this.mesh.position.set(
+      (Math.random() * 2 - 1) * spread,
+      CFG.ballR,
+      (Math.random() * 2 - 1) * spread
+    );
     this.mesh.castShadow = true;
 
     this.mesh.rotation.set(
