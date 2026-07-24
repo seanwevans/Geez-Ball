@@ -857,6 +857,12 @@ function updateCursor() {
       state.cursor.valid = false;
       cursor.material = MAT.cursorInvalid;
     }
+  } else {
+    // Ray missed the floor (e.g. pointing past the board edge). Don't leave
+    // stale validity/position from a previous frame, which would let a click
+    // spawn a wall off-board.
+    state.cursor.valid = false;
+    cursor.material = MAT.cursorInvalid;
   }
 }
 
