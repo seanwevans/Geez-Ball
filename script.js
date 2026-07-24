@@ -448,6 +448,13 @@ function startLevel() {
   state.particles.forEach((p) => scene.remove(p.mesh));
   state.particles = [];
 
+  // Clear any wall that was still growing when the level (re)started,
+  // otherwise its mesh leaks into the scene and keeps growing.
+  if (state.growing) {
+    scene.remove(state.growing.mesh);
+    state.growing = null;
+  }
+
   scene.children.slice().forEach((c) => {
     if (c.userData.isFilled) {
       scene.remove(c);
